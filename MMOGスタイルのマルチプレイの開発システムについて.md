@@ -38,12 +38,12 @@
 ```
 
 - GameField
- - Yue.GameFieldを継承したクラスをbehaviorとしてもつ
+ - [Yue.GameField](https://github.com/umegaya/yue-unity/blob/master/lib/ScriptEngine/GameField.cs)を継承したクラスをbehaviorとしてもつ
  - ゲームのロジックを表現するスクリプト(後述)が実行される舞台を様々な手段で作成する
  - ロジックはローカルのluaVM上で実行されることもあるし、リモートのサーバー上で実行されることもあるが、その違いを隠蔽する
 
 - Session
- - Yue.Sessionを継承したクラスをbehaviorとしてもつ
+ - [Yue.Session](https://github.com/umegaya/yue-unity/blob/master/lib/ScriptEngine/Session.cs)を継承したクラスをbehaviorとしてもつ
  - GameFieldに参加している１プレイヤーを表す
  - そのプレイヤーから見えるGameFieldの情報の管理及びGameFieldに対してアクションを起こすための統一したインターフェイスで提供する
  - UnityEditor上で複数個作成されてもよい。その場合は１つのUnityEditor上でマルチプレイされているのと同じ状態になる
@@ -84,7 +84,7 @@
  string Name; => データの名前。たとえばモンスターデータならモンスターの名前
  string Class; => このデータから作成されるオブジェクトの構造を定義している、スクリプト内で宣言されたクラスの名称(後述)
  string TypeClass; => このデータを格納するために使われる、スクリプト内で宣言されたクラスの名称(後述)
- string Script; => このデータによって作られたオブジェクトの動作を定義するスクリプトのパス。モンスターなら死んだ後に自爆するならmonster/explode.luaなどとなるだろう。
+ string Script; => このデータによって作られたオブジェクトの動作を定義するスクリプトのパス。
 ```
 
 
@@ -114,7 +114,7 @@ class.ClassName:ParentClassName [[
 
 - variable_nameは以下のルールがある
  - Type : ゲームプレイ用データに含まれるkey名のうちのいずれか。ゲームプレイ用データの対応する値によって初期化される。
- - Data : ゲームプレイ用データの対応のルール2. に従うものであれば任意。
+ - Data : [ゲームプレイ用データの対応のルール2.]() に従うものであれば任意。
 
 - すでに定義されたParentClassNameを継承することができる.上記の例にあるようにrequireを使ってParentClassNameの定義を先にimportしなければいけない。
 
@@ -160,11 +160,11 @@ hoge_objective.Type -- hoge_objective_typeが入っている。TypeはDSLで宣�
 - ゲームに必要なデータ構造を洗い出す
 - データ構造をDSLで宣言する
 - Field classをDSLに宣言し、必要ならList/Dictionaryなどもつかって、上記で作成したデータ構造を組み合わせて定義する
-- startup scriptをかく。サンプルのstartup.luaを参照のこと
-- field classにアタッチされるscriptを書く。field_base.luaを参照のこと
+- startup scriptをかく。サンプルの[startup.lua](https://github.com/umegaya/yue-unity-script/blob/master/startup.lua)を参照のこと
+- field classにアタッチされるscriptを書く。[field_base.lua](https://github.com/umegaya/yue-unity-script/blob/master/fields/field_base.lua)を参照のこと
 - 毎ループ処理されるField classのメインループを実装する。空っぽでどうぞ。
 - 仕様に従って、各データ構造が持つべき処理をスクリプトに書いて、ゲームデータにスクリプト名を指定してアタッチしていく。
-- ある程度メインループが本当に処理されるようになったら、描画に必要なデータを洗い出し、通知関数をつくる。game_user.luaを参照のこと。
+- ある程度メインループが本当に処理されるようになったら、描画に必要なデータを洗い出し、通知関数をつくる。[game_user.lua](https://github.com/umegaya/yue-unity-script/blob/master/users/game_user.lua)を参照のこと。
  - とくにinit_event（最初に描画側に送るイベント）が重要で、いかなる時もそのイベントだけでその瞬間の画面を生成できるようにしておくよう心がける
  - 他はenter_event/exit_event(オブジェクトが見えるところに追加/削除された)あたりが重要
 - 描画側がイベントを受け取って正常に描画を更新できるよう通知関数を埋めていく
